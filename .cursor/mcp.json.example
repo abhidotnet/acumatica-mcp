@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "acumatica-mcp": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["${workspaceFolder}/server.py"],
+      "env": {
+        "MCP_TRANSPORT": "stdio"
+      },
+      "envFile": "${workspaceFolder}/.env"
+    }
+  }
+}
