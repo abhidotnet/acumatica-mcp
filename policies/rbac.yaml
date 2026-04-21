@@ -1,0 +1,8 @@
+# Role name must match ROLE_DEFAULT (default: Support).
+# Tool names follow MCP tool registration (e.g. create_case).
+roles:
+  Support:
+    - "*"
+  Accounting:
+    - get_case
+    - search_cases
