@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import pytest
 import responses
 
@@ -42,6 +44,33 @@ def test_get_customer_list_with_expand_select(settings: Settings) -> None:
     )
     assert isinstance(out, list)
     assert out[0]["CustomerID"] == "A"
+
+
+@responses.activate
+def test_get_vendor_orderby_top(settings: Settings) -> None:
+    base = settings.api_base()
+    auth = settings.auth_base()
+    responses.post(f"{auth}/auth/login", json={"ok": True}, status=200)
+
+    def cb(req: responses.PreparedRequest) -> tuple[int, dict, str]:
+        assert req.url
+        assert "%24orderby" in req.url or "$orderby" in req.url
+        assert "%24top" in req.url or "$top" in req.url
+        return (200, {}, json.dumps([{"VendorID": {"value": "V1"}}]))
+
+    responses.add_callback(
+        responses.GET,
+        f"{base}/Vendor",
+        callback=cb,
+        content_type="application/json",
+    )
+
+    c = AcumaticaClient(settings)
+    c.login()
+    ad = MasterDataAdapter(c, settings)
+    out = ad.get_entity("Vendor", orderby="VendorName asc", top=4)
+    assert isinstance(out, list)
+    assert len(out) == 1
 
 
 @responses.activate

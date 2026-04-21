@@ -35,6 +35,7 @@ def _query_params(
     expand: Optional[str] = None,
     select: Optional[str] = None,
     filter_expr: Optional[str] = None,
+    orderby: Optional[str] = None,
     top: Optional[int] = None,
     skip: Optional[int] = None,
 ) -> dict[str, str]:
@@ -45,6 +46,8 @@ def _query_params(
         p["$select"] = select
     if filter_expr:
         p["$filter"] = filter_expr
+    if orderby:
+        p["$orderby"] = orderby
     if top is not None:
         p["$top"] = str(max(1, min(int(top), 5000)))
     if skip is not None:
@@ -67,6 +70,7 @@ class MasterDataAdapter:
         expand: Optional[str] = None,
         select: Optional[str] = None,
         filter_expr: Optional[str] = None,
+        orderby: Optional[str] = None,
         top: Optional[int] = None,
         skip: Optional[int] = None,
         api_profile: Optional[str] = None,
@@ -79,13 +83,21 @@ class MasterDataAdapter:
         name = entity.strip().strip("/")
         if keys:
             path = f"/{name}/{_keys_path_segment(*keys)}"
-            params = _query_params(expand=expand, select=select, filter_expr=None, top=None, skip=None)
+            params = _query_params(
+                expand=expand,
+                select=select,
+                filter_expr=None,
+                orderby=None,
+                top=None,
+                skip=None,
+            )
         else:
             path = f"/{name}"
             params = _query_params(
                 expand=expand,
                 select=select,
                 filter_expr=filter_expr,
+                orderby=orderby,
                 top=top,
                 skip=skip,
             )

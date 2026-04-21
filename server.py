@@ -172,17 +172,19 @@ def get_customer(
     expand: Optional[str] = None,
     select: Optional[str] = None,
     filter_expr: Optional[str] = None,
+    orderby: Optional[str] = None,
     top: Optional[int] = 50,
     skip: Optional[int] = None,
     api_profile: Optional[str] = None,
 ) -> Any:
-    """GET /Customer — list or one row. Optional OData: $expand, $select, $filter, $top, $skip. Uses ACU_DEFAULT_API_PROFILE if api_profile omitted."""
+    """GET /Customer — list or one row. Optional OData: $expand, $select, $filter, $orderby, $top, $skip. Uses ACU_DEFAULT_API_PROFILE if api_profile omitted."""
     return get_master_adapter().get_entity(
         "Customer",
         keys=_keys_arg(record_key, record_keys),
         expand=expand,
         select=select,
         filter_expr=filter_expr,
+        orderby=orderby,
         top=top,
         skip=skip,
         api_profile=api_profile,
@@ -196,6 +198,7 @@ def get_vendor(
     expand: Optional[str] = None,
     select: Optional[str] = None,
     filter_expr: Optional[str] = None,
+    orderby: Optional[str] = None,
     top: Optional[int] = 50,
     skip: Optional[int] = None,
     api_profile: Optional[str] = None,
@@ -208,6 +211,8 @@ def get_vendor(
     - ``filter_expr`` = ``VendorId eq 'V0000005'`` (field name must match your contract: sometimes ``VendorID``).
 
     For a single key path instead of a filter, use ``record_key`` = ``V0000005`` if your API uses one key field.
+
+    Sort list results: e.g. ``orderby`` = ``VendorName asc``, ``top`` = ``4`` (confirm ``VendorName`` in your Swagger).
     """
     return get_master_adapter().get_entity(
         "Vendor",
@@ -215,6 +220,7 @@ def get_vendor(
         expand=expand,
         select=select,
         filter_expr=filter_expr,
+        orderby=orderby,
         top=top,
         skip=skip,
         api_profile=api_profile,
@@ -228,6 +234,7 @@ def get_account(
     expand: Optional[str] = None,
     select: Optional[str] = None,
     filter_expr: Optional[str] = None,
+    orderby: Optional[str] = None,
     top: Optional[int] = 50,
     skip: Optional[int] = None,
     api_profile: Optional[str] = None,
@@ -239,6 +246,7 @@ def get_account(
         expand=expand,
         select=select,
         filter_expr=filter_expr,
+        orderby=orderby,
         top=top,
         skip=skip,
         api_profile=api_profile,
@@ -252,6 +260,7 @@ def get_subaccount(
     expand: Optional[str] = None,
     select: Optional[str] = None,
     filter_expr: Optional[str] = None,
+    orderby: Optional[str] = None,
     top: Optional[int] = 50,
     skip: Optional[int] = None,
     api_profile: Optional[str] = None,
@@ -263,6 +272,7 @@ def get_subaccount(
         expand=expand,
         select=select,
         filter_expr=filter_expr,
+        orderby=orderby,
         top=top,
         skip=skip,
         api_profile=api_profile,
@@ -277,6 +287,7 @@ def query_entity(
     expand: Optional[str] = None,
     select: Optional[str] = None,
     filter_expr: Optional[str] = None,
+    orderby: Optional[str] = None,
     top: Optional[int] = 50,
     skip: Optional[int] = None,
     api_profile: Optional[str] = None,
@@ -288,6 +299,7 @@ def query_entity(
         expand=expand,
         select=select,
         filter_expr=filter_expr,
+        orderby=orderby,
         top=top,
         skip=skip,
         api_profile=api_profile,
