@@ -22,6 +22,15 @@ class AcuHttpError(Exception):
         self.status_code = status_code
         self.body = body or ""
 
+    def __str__(self) -> str:
+        base = super().__str__()
+        if not self.body:
+            return base
+        snippet = self.body.strip()
+        if len(snippet) > 1200:
+            snippet = snippet[:1200] + "…"
+        return f"{base} — body: {snippet}"
+
 
 class AcuAuthError(AcuHttpError):
     """401/403 from Acumatica."""
@@ -101,6 +110,8 @@ class AcumaticaClient:
         if self.settings.acu_branch:
             body["branch"] = self.settings.acu_branch
         body["locale"] = "EN-US"
+        if self.settings.acu_tenant:
+            body["tenant"] = self.settings.acu_tenant
 
         logger.info("POST %s (login)", url)
         resp = self._session.post(url, json=body, timeout=60)
@@ -110,6 +121,9 @@ class AcumaticaClient:
                 resp.status_code,
                 _redact_headers(dict(resp.headers)),
             )
+            text = (resp.text or "")[:2000]
+            if text:
+                logger.error("Login response body (from Acumatica): %s", text)
         _raise_for_status(resp)
         # Acumatica often returns 204 No Content on successful login.
 

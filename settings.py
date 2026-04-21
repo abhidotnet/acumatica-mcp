@@ -88,6 +88,17 @@ class Settings(BaseSettings):
             return None
         return v
 
+    @field_validator("acu_company", "acu_branch", "acu_tenant", mode="before")
+    @classmethod
+    def _strip_optional_org(cls, v: Any) -> Any:
+        """Empty strings from .env become None so we omit branch when site has no branches."""
+        if v is None:
+            return None
+        if isinstance(v, str):
+            s = v.strip()
+            return s if s else None
+        return v
+
     def endpoint_profiles(self) -> dict[str, tuple[str, str]]:
         """Map profile name -> (endpoint_name, contract_version)."""
         out: dict[str, tuple[str, str]] = {}
